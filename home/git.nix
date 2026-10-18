@@ -13,6 +13,7 @@ let
         difft --color never --tab-width 2 --display side-by-side "$1" "$2" |
           awk 'length > max { max = length } END { print max+0 }'
       )
+	  echo "$widest"
 
       if [ "$widest" -gt "$(tput cols)" ]; then
         display=inline
@@ -20,6 +21,7 @@ let
         display=side-by-side
       fi
 
+	  echo "$display"
       exec difft --color always --tab-width 2 --display "$display" "$1" "$2"
     '';
   };

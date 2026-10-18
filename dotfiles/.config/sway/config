@@ -49,11 +49,12 @@ include /etc/sway/config-vars.d/*
 ### Output configuration
 #
 # output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
-output * scale 1.4
 output DP-2 {
+	scale 1.4
 	mode 3840x2160@120Hz
 }
 output HDMI-A-1 {
+	scale 1.0
 	mode 3840x2160@120Hz
 	render_bit_depth 10
 	# hdr off # not yet supported on mainline sway

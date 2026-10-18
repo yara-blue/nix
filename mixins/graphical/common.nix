@@ -9,6 +9,7 @@
 {
   environment.systemPackages = with pkgs; [
     fluffychat
+    signal-desktop
     firefox
     pavucontrol
 

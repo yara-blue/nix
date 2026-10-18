@@ -97,7 +97,7 @@
   programs.zathura = {
     enable = true;
     options = {
-      "font" = "monospace normal 24";
+      "font" = "monospace normal 12";
       "incremental-search" = true;
     };
     mappings = {

@@ -1,5 +1,6 @@
 {
   pkgs,
+  hostname,
   ...
 }:
 {
@@ -96,13 +97,22 @@
 
   stylix.cursor.package = pkgs.rose-pine-cursor;
   stylix.cursor.name = "BreezeX-RosePineDawn-Linux"; # dark: BreezeX-RosePine-Linux
-  stylix.cursor.size = 24;
+  stylix.cursor.size = 18;
   stylix.targets = {
     # native neovim themes better (highlight groups & more shades)
     neovim.enable = false;
-    alacritty.fonts.override = {
-      size = 20; # I like it big
-    };
+    alacritty.fonts.override =
+      let
+        size = {
+            # "work" = 20;
+            # "abydos" = 20;
+            "prometheus" = 16;
+          }
+          ."${hostname}";
+      in
+      {
+        size = 11; # I like it big
+      };
     firefox.profileNames = [ "default" ];
     waybar.opacity.override = {
       desktop = 0.5;

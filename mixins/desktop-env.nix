@@ -1,11 +1,28 @@
 {
   pkgs,
   lib,
-  inputs,
-  config,
-  myOverlays,
+  hostname,
   ...
 }:
+let
+  high_dpi_sizes = {
+    terminal = 20;
+    applications = 12;
+    desktop = 12;
+  };
+  low_dpi_sizes = {
+    terminal = 13;
+    applications = 8;
+    desktop = 8;
+  };
+  sizes =
+    {
+      "work" = high_dpi_sizes;
+      "abydos" = high_dpi_sizes;
+      "prometheus" = low_dpi_sizes;
+    }
+    ."${hostname}";
+in
 {
   environment.systemPackages = with pkgs; [
     grim # screenshot functionality
@@ -102,11 +119,7 @@
     targets.plymouth.enable = false;
 
     fonts = {
-      sizes = {
-        terminal = 20;
-        applications = 12;
-        desktop = 12;
-      };
+      sizes = sizes;
       serif = {
         package = pkgs.dejavu_fonts;
         name = "DejaVu Serif";

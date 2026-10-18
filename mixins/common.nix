@@ -1,13 +1,18 @@
 {
   pkgs,
-  lib,
-  inputs,
-  config,
   myOverlays,
-  home-manager,
   hostname,
   ...
 }:
+let
+  editor =
+    {
+      "work" = "nix run ~/Projects/yi/.";
+      "abydos" = "nix run ~/Projects/yi/.";
+      "prometheus" = "nix run github:yara-blue/yi";
+    }
+    ."${hostname}";
+in
 {
 
   users.users.yara.isNormalUser = true;
@@ -39,7 +44,7 @@
     "jp" = "jj edit @+";
 
     # other
-    "v" = "nix run ~/Projects/yi/.";
+    "v" = editor;
     "m" = "neomutt";
     "la" = "exa -la";
     "ls" = "exa";
@@ -115,6 +120,8 @@
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPtMJfpjMBdWXrXEzm8wvuvVVSl5IQqDJv0slYnGuhJA yara@work";
           "abydos" =
             "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIzIRtes7reuVAAUZnRj5O3ti+aSURofgbS4DbTkmVvU yara@abydos";
+          "prometheus" =
+            "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINspiwjBmeiIEpodnaBobSRJKnJAnxXeAGcsEJz466Va root@prometheus-nix";
         }
         ."${hostname}";
     in
