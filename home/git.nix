@@ -9,20 +9,52 @@ let
       pkgs.ncurses
     ];
     text = ''
-      widest=$(
-        difft --color never --tab-width 2 --display side-by-side "$1" "$2" |
-          awk 'length > max { max = length } END { print max+0 }'
-      )
-	  echo "$widest"
+		available_cols="$3"
+		widest=$(
+			difft --color never --tab-width 2 --width 1000 --display side-by-side "$1" "$2" | awk 'length > max { max = length } END { print max+0 }'
+		)
 
-      if [ "$widest" -gt "$(tput cols)" ]; then
-        display=inline
-      else
-        display=side-by-side
+		if [ "$widest" -gt "$available_cols" ]; then
+			echo "inline"
+			display=inline
+		else
+			echo "side by side"
+			display=side-by-side
+		fi
+
+		echo "$widest"
+		echo "hiii $(tput cols)"
+		echo "$available_cols"
+
+		echo "$display"
+		exec difft --color always --tab-width 2 --display "$display" "$1" "$2"
+		exec difft --color always --tab-width 2 --width "$available_cols" --display "$display" "$1" "$2"
+    '';
+  };
+
+  jj-forbid-push-all = pkgs.writeShellApplication {
+    name = "jj-wrapper-forbidding-normal-push";
+    runtimeInputs = [
+      pkgs.jj
+    ];
+    text = ''
+      if [[ "$1" == "git" && "$2" == "push" ]]; then
+        has_bookmark=false
+
+        for arg in "$@"; do
+          if [[ "$arg" == "--bookmark" ]]; then
+            has_bookmark=true
+            break
+          fi
+        done
+
+        if [[ "$has_bookmark" == false ]]; then
+          echo "error: use 'jj git push --bookmark <bookmark>'" >&2
+          exit 1
+        fi
       fi
 
-	  echo "$display"
-      exec difft --color always --tab-width 2 --display "$display" "$1" "$2"
+      command jj "$@"
     '';
   };
 in
@@ -56,6 +88,10 @@ in
     nix-direnv.enable = true;
   };
 
+  home.shellAliases = {
+    "jj" = "${jj-forbid-push-all}/bin/jj-wrapper-forbidding-normal-push";
+  };
+
   programs.jujutsu = {
     enable = true;
     settings = {
@@ -86,14 +122,8 @@ in
           "${diff-formatter}/bin/adaptive-diff-formatter"
           "$left"
           "$right"
+          "$width"
         ];
-        # diff-formatter
-        #       "${pkgs.difftastic}/bin/difft"
-        #       "--color=always"
-        #       "$left"
-        #       "$right"
-        #     ];
-
         default-command = [
           "log"
           "--reversed"
