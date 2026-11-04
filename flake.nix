@@ -33,6 +33,8 @@
     stylix.inputs.nixpkgs.follows = "nixpkgs";
     nixcord.url = "github:FlameFlag/nixcord";
     nixcord.inputs.nixpkgs.follows = "nixpkgs";
+    xremap-flake.url = "github:xremap/nix-flake";
+    xremap-flake.inputs.nixpkgs.follows = "nixpkgs";
 
     go-to-bed.url = "path:flakes/go-to-bed";
     go-to-bed.inputs.nixpkgs.follows = "nixpkgs";
@@ -59,7 +61,7 @@
       home-automation,
       stylix,
       niri,
-	  nixpkgs-xr,
+      nixpkgs-xr,
       ...
     }@inputs:
     let
@@ -96,7 +98,7 @@
         inputs.xkcd-font.overlays.default
         stable-packages
         unstable-packages
-		nixpkgs-xr.overlays.default
+        nixpkgs-xr.overlays.default
       ];
 
       machine =
@@ -115,7 +117,8 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.users.yara.imports = [
-			    inputs.ragenix.homeManagerModules.default
+                inputs.ragenix.homeManagerModules.default
+				inputs.xremap-flake.homeManagerModules.default
                 ./home.nix
               ];
             }

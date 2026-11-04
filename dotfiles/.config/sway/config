@@ -79,6 +79,10 @@ output HDMI-A-1 {
     # Start your launcher
     bindsym $mod+d exec $HOME/.local/bin/launch-app.sh
 
+	# Stt
+	bindsym Mod1+3 exec whisrs toggle
+	bindsym F1 exec whisrs toggle
+
 	# # Toggle HDR
 	# bindsym $mod+w swaymsg output HDMI-A-1 hdr toggle
 

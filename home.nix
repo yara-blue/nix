@@ -30,6 +30,7 @@
     ./home/todoman.nix
     ./home/firefox.nix
     ./home/desktop.nix
+	./home/stt.nix
   ];
 
   # keys to use for decryption, needed since mine are not named like id_rsa.pub
@@ -140,6 +141,12 @@
     shellAbbrs.jdr = {
       expansion = "jj describe -r % -m \"\"";
       setCursor = true;
+    };
+    binds = {
+      "alt-3" = {
+        erase = true;
+        operate = "preset";
+      };
     };
     shellInit = "fish_vi_key_bindings";
     interactiveShellInit = ''

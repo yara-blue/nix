@@ -88,10 +88,6 @@ in
     nix-direnv.enable = true;
   };
 
-  home.shellAliases = {
-    "jj" = "${jj-forbid-push-all}/bin/jj-wrapper-forbidding-normal-push";
-  };
-
   programs.jujutsu = {
     enable = true;
     settings = {

@@ -38,6 +38,7 @@
             [ ]
             ++ (if true then [ "custom/minecraft-widget" ] else [ ])
             ++ (if true then [ "custom/ha-text-widget" ] else [ ])
+            ++ [ "tray" ]
             ++ [ "pulseaudio" ];
 
           "sway/mode" = {
@@ -62,6 +63,10 @@
             tooltip-format = "<big>{:%Y
 				%B}</big>\n<tt><small>{calendar}</small></tt>";
             format-alt = "{:%Y-%m-%d}";
+          };
+          tray = {
+            icon-size = 16;
+            spacing = 10;
           };
           pulseaudio = {
             format = "{volume}%";
