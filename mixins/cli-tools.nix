@@ -28,6 +28,8 @@
     tokei
     watchexec
     file
+	jj
+	jq
 
     android-tools
 
