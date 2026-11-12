@@ -86,6 +86,7 @@
       myOverlays = [
         self.overlays.default
         (import ./overlays/mandown-patch.nix)
+        (import ./overlays/starship-jj-patch.nix)
         (import ./overlays/todoman-better-fish-completions.nix)
         ragenix.overlays.default
         agenix-rekey.overlays.default
