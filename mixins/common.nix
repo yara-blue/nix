@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   myOverlays,
   hostname,
   ...
@@ -12,9 +13,17 @@ let
       "prometheus" = "nix run github:yara-blue/yi";
     }
     ."${hostname}";
+  exclude-calendar-args = lib.strings.join " " (
+    map (cal: "--exclude-calendar " + cal) (
+      map lib.strings.escapeShellArg [
+        "Agenda Eva"
+        "Boodschappen"
+        "Huishouden"
+      ]
+    )
+  );
 in
 {
-
   users.users.yara.isNormalUser = true;
   users.users.yara.extraGroups = [ "adbusers" ];
   users.defaultUserShell = pkgs.fish;
@@ -45,6 +54,9 @@ in
 
     # other
     "v" = editor;
+    "ca" = "khal new -a";
+    "cl" = "khal list " + exclude-calendar-args;
+    "c" = "khal calendar";
     "m" = "neomutt";
     "la" = "exa -la";
     "ls" = "exa";

@@ -18,7 +18,29 @@
       time_format = "%H:%M"
     '';
   };
+  programs.khal = {
+    enable = true;
+    locale = {
+      firstweekday = 0;
+	  timeformat = "%-H%M";
+      dateformat = "%d-%m";
+      datetimeformat = "%d-%m %-H%M";
+      longdateformat = "%d-%m-%y";
+      longdatetimeformat = "%d-%m-%y %-H%M";
+      weeknumbers = "left";
+    };
+  };
+
   accounts.calendar.basePath = "${config.home.homeDirectory}/calendars";
+  accounts.calendar.accounts.yara.khal = {
+    addresses = [ "calendar@yara.blue" ];
+    type = "discover";
+    enable = true;
+  };
+  accounts.calendar.accounts.yara.local = {
+    path = "/home/yara/calendars";
+    type = "filesystem";
+  };
 
   age.secrets.pimsync = {
     mode = "400";

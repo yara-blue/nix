@@ -88,6 +88,7 @@
         (import ./overlays/mandown-patch.nix)
         (import ./overlays/starship-jj-patch.nix)
         (import ./overlays/todoman-better-fish-completions.nix)
+        (import ./overlays/khal-better-fish-completions.nix)
         ragenix.overlays.default
         agenix-rekey.overlays.default
         break-enforcer.overlays.default # makes break-enforcer available under pkgs

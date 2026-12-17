@@ -27,7 +27,7 @@
     ./home/nvim.nix
     ./home/eza_theme.nix
     ./home/vim_theme.nix
-    ./home/todoman.nix
+    ./home/pi.nix
     ./home/firefox.nix
     ./home/desktop.nix
 	./home/stt.nix
