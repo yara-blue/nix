@@ -114,12 +114,12 @@ in
         # pager = "${pkgs.delta}/bin/delta";
         # for delta
         # diff-formatter = ":git";
-        diff-formatter = [
-          "${diff-formatter}/bin/adaptive-diff-formatter"
-          "$left"
-          "$right"
-          "$width"
-        ];
+        # diff-formatter = [
+        #   "${diff-formatter}/bin/adaptive-diff-formatter"
+        #   "$left"
+        #   "$right"
+        #   "$width"
+        # ];
         default-command = [
           "log"
           "--reversed"
