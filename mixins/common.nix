@@ -122,10 +122,14 @@ in
     identityPaths = [ "/home/yara/.ssh/yara_agenix_ed25519" ]; # TODO relative?
   };
 
+  # WARNING/NOTE
+  # If you get an error that the identity files where not found then they may
+  # have been garbage collected (since only needed by agenix edit not by flake?)
+  # explicitly running `nix flake archive` before `agenix edit` resolves that.
   age.rekey =
     let
-      yubikey1 = ../age-yubikey-identity-1b1c41c4.pub;
-      yubikey2 = ../age-yubikey-identity-3035da2f.pub;
+      yubikey1 = ../age-yubikey-identity-1b1c41c4.pub; # NOTE: see above
+      yubikey2 = ../age-yubikey-identity-3035da2f.pub; # NOTE: see above
       hostPubkey =
         {
           "work" =

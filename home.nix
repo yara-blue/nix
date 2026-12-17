@@ -46,8 +46,8 @@
     [ id ];
   age.rekey =
     let
-      yubikey1 = ./age-yubikey-identity-1b1c41c4.pub;
-      yubikey2 = ./age-yubikey-identity-3035da2f.pub;
+      yubikey1 = ./age-yubikey-identity-1b1c41c4.pub; # NOTE see warning in mixins/common
+      yubikey2 = ./age-yubikey-identity-3035da2f.pub; # NOTE see warning in mixins/common
       # These must be keys readable to the user. These are not system keys like
       # for the agenix rekey setup in NixOs (mixins/common.nix)
       hostPubkey =
