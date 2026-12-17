@@ -5,8 +5,8 @@
 
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
     rahul-config.url = "github:rrbutani/nix-config";
@@ -16,11 +16,11 @@
     agenix-rekey.url = "github:oddlama/agenix-rekey";
     agenix-rekey.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     break-enforcer.url = "github:evavh/break-enforcer";
     break-enforcer.inputs.nixpkgs.follows = "nixpkgs";
-    home-automation.url = "github:yara-blue/HomeAutomation";
+    # home-automation.url = "github:yara-blue/HomeAutomation";
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,7 +58,7 @@
       nixpkgs,
       self,
       break-enforcer,
-      home-automation,
+      # home-automation,
       stylix,
       niri,
       nixpkgs-xr,
@@ -92,7 +92,7 @@
         ragenix.overlays.default
         agenix-rekey.overlays.default
         break-enforcer.overlays.default # makes break-enforcer available under pkgs
-        home-automation.overlays.default
+        # home-automation.overlays.default
         niri.overlays.niri
         inputs.go-to-bed.overlays.default
         inputs.startup-sound.overlays.default

@@ -30,7 +30,7 @@
     ./home/pi.nix
     ./home/firefox.nix
     ./home/desktop.nix
-	./home/stt.nix
+    ./home/stt.nix
   ];
 
   # keys to use for decryption, needed since mine are not named like id_rsa.pub
@@ -80,7 +80,6 @@
 
   programs.nixcord = {
     enable = true;
-    discord.vencord.enable = true;
     vesktop.enable = true;
 
     config = {
@@ -89,7 +88,6 @@
         showHiddenChannels.enable = true;
         spotifyCrack.enable = true;
         unindent.enable = true;
-        youtubeAdblock.enable = true;
         fakeNitro.enable = true;
       };
     };

@@ -70,9 +70,9 @@
 
     numbat
 
-    # home automation
-    text-widget
-    ui
+    
+    # ui # home automation
+
     mc-player-count
 
     trashy

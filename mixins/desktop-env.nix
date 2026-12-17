@@ -35,7 +35,7 @@ in
 
     waybar
     # widgets
-    text-widget
+    # text-widget
 
     kickoff
     kickoff-dot-desktop
